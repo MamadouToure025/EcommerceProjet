@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # Base de données PostgreSQL
+  db:
+    image: postgres:15-alpine
+    container_name: projet-db
+    environment:
+      POSTGRES_DB: ecommerce_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - projet-network
+
+  # API Spring Boot
+  backend:
+    build: 
+      context: ./backend # Pointe vers ton dossier backend
+    container_name: projet-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/ecommerce_db
+      SPRING_DATASOURCE_USERNAME: user
+      SPRING_DATASOURCE_PASSWORD: password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    networks:
+      - projet-network
+
+  # Application Angular
+  frontend:
+    build:
+      context: ./frontend # Pointe vers ton dossier frontend
+    container_name: projet-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - projet-network
+
+volumes:
+  db-data:
+
+networks:
+  projet-network:
+    driver: bridge
