@@ -1,0 +1,14 @@
+<div class="chart-container">
+  <div class="chart-header">
+    <h3>Évolution des ventes</h3>
+    <select class="chart-filter">
+      <option>Par jour</option>
+      <option>Par semaine</option>
+      <option>Par mois</option>
+    </select>
+  </div>
+  <div class="chart-placeholder">
+    <div *ngIf="loading" class="loading">Chargement du graphique...</div>
+    <canvas #chartCanvas *ngIf="!loading" class="line-chart"></canvas>
+  </div>
+</div>

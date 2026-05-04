@@ -1,0 +1,32 @@
+<div class="table-container">
+  <div class="table-header">
+    <h3>Produits populaires</h3>
+    <a href="#" class="view-all">Voir tous</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+
+  <table class="data-table" *ngIf="!loading && products.length > 0">
+    <thead>
+      <tr>
+        <th>Produit</th>
+        <th>Ventes</th>
+        <th>Revenu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>
+          <div class="product-cell">
+            <img [src]="product.image || 'https://via.placeholder.com/32'" alt="">
+            <span class="product-name">{{ product.name }}</span>
+          </div>
+        </td>
+        <td><span class="sales-count">{{ product.sales }}</span> <small>unités</small></td>
+        <td><strong>{{ product.revenue | currency:'EUR':'symbol':'1.0-0' }}</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && products.length === 0" class="no-data">Aucun produit trouvé</div>
+</div>

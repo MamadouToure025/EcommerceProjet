@@ -1,0 +1,59 @@
+<div class="login-wrapper">
+  <div class="login-image">
+    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=1000&fit=crop" alt="Fashion styling">
+  </div>
+
+  <div class="login-container">
+    <h2>Connexion</h2>
+    <p class="subtitle">Bienvenue de retour ! Connectez-vous à votre compte.</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" formControlName="email" placeholder="Entrez votre e-mail">
+      </div>
+
+      <div class="form-group">
+        <label>Mot de passe</label>
+        <div class="password-field">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Entrez votre mot de passe">
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+            <span class="eye-icon">👁️</span>
+          </button>
+        </div>
+      </div>
+
+      <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+
+      <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+      <button type="submit" [disabled]="loginForm.invalid" class="login-btn">Se connecter</button>
+
+      <div class="divider">
+        <span>ou continuer avec</span>
+      </div>
+
+      <div class="social-buttons">
+        <button type="button" class="social-btn google-btn" (click)="loginWithGoogle()">
+          <span class="google-icon">G</span> Google
+        </button>
+        <button type="button" class="social-btn apple-btn" (click)="loginWithApple()">
+          <svg class="apple-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M17.05 13.5c-.91 2.84.37 5.54 2.25 7.35h-15.3c1.88-1.81 3.16-4.51 2.25-7.35-1.54-4.08-6.33-4.28-7.25-8.25 0-3.85 3.28-4.74 5.88-4.74 1.25 0 2.5.25 2.5.25s1.25-.25 2.5-.25c2.6 0 5.88.89 5.88 4.74 0 4-5.75 4.2-7.21 8.25z"/>
+          </svg> Apple
+        </button>
+      </div>
+
+      <p class="signup-link">
+        Pas encore de compte ? <a href="#">Créer un compte</a>
+      </p>
+    </form>
+  </div>
+</div>

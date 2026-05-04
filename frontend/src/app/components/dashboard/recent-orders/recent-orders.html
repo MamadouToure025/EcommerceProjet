@@ -1,0 +1,41 @@
+<div class="table-container">
+  <div class="table-header">
+    <h3>Dernières commandes</h3>
+    <a href="#" class="view-all">Voir toutes</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement des commandes...</div>
+
+  <table class="data-table" *ngIf="!loading && orders.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Date</th>
+        <th>Montant</th>
+        <th>Statut</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td><span class="order-id">#{{ order.id }}</span></td>
+        <td><span class="customer-name">{{ order.customer }}</span></td>
+        <td>{{ order.date }}</td>
+        <td>{{ order.amount | currency:'EUR':'symbol':'1.2-2' }}</td>
+        <td>
+          <span class="badge" [ngClass]="getStatusBadgeClass(order.status)">
+            {{ getStatusLabel(order.status) }}
+          </span>
+        </td>
+        <td>
+          <button class="action-btn" title="Voir les détails">
+            <span class="icon">👁️</span>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && orders.length === 0" class="no-data">Aucune commande trouvée</div>
+</div>

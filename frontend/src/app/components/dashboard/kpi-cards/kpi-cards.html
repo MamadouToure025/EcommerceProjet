@@ -1,0 +1,67 @@
+<div class="stats-grid">
+  <!-- Ventes -->
+  <div class="stat-card" *ngIf="stats; else loading">
+    <div class="stat-top">
+      <span class="stat-label">Ventes totales</span>
+      <div class="stat-icon" style="background-color: #eef2ff; color: #4f46e5;">💰</div>
+    </div>
+    <div class="stat-main">
+      <div class="stat-value">{{ stats.totalSales | currency:'EUR':'symbol':'1.2-0' }}</div>
+    </div>
+    <div class="stat-bottom">
+      <span class="stat-change positive">+12.5%</span>
+      <span class="stat-comparison">vs mois dernier</span>
+    </div>
+  </div>
+
+  <!-- Commandes -->
+  <div class="stat-card" *ngIf="stats; else loading">
+    <div class="stat-top">
+      <span class="stat-label">Commandes</span>
+      <div class="stat-icon" style="background-color: #ecfdf5; color: #10b981;">📦</div>
+    </div>
+    <div class="stat-main">
+      <div class="stat-value">{{ stats.totalOrders }}</div>
+    </div>
+    <div class="stat-bottom">
+      <span class="stat-change positive">+8.3%</span>
+      <span class="stat-comparison">vs mois dernier</span>
+    </div>
+  </div>
+
+  <!-- Panier Moyen -->
+  <div class="stat-card" *ngIf="stats; else loading">
+    <div class="stat-top">
+      <span class="stat-label">Panier moyen</span>
+      <div class="stat-icon" style="background-color: #fffbeb; color: #f59e0b;">🛒</div>
+    </div>
+    <div class="stat-main">
+      <div class="stat-value">{{ stats.averageCart | currency:'EUR':'symbol':'1.2-0' }}</div>
+    </div>
+    <div class="stat-bottom">
+      <span class="stat-change positive">+5.7%</span>
+      <span class="stat-comparison">vs mois dernier</span>
+    </div>
+  </div>
+
+  <!-- Clients -->
+  <div class="stat-card" *ngIf="stats; else loading">
+    <div class="stat-top">
+      <span class="stat-label">Nouveaux clients</span>
+      <div class="stat-icon" style="background-color: #fdf2f7; color: #db2777;">👥</div>
+    </div>
+    <div class="stat-main">
+      <div class="stat-value">{{ stats.newCustomers }}</div>
+    </div>
+    <div class="stat-bottom">
+      <span class="stat-change positive">+15.2%</span>
+      <span class="stat-comparison">vs mois dernier</span>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="loading-container">
+    <p>Chargement des statistiques...</p>
+  </div>
+</ng-template>

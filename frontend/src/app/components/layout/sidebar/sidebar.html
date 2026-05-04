@@ -1,0 +1,112 @@
+<div class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-dot">●</span>
+      <span class="logo-text" *ngIf="!isCollapsed">miino</span>
+    </div>
+  </div>
+
+  <div class="user-card" *ngIf="!isCollapsed">
+    <img src="https://via.placeholder.com/50" alt="Avatar" class="user-avatar">
+    <div class="user-details">
+      <h4>Admin</h4>
+      <p>Super administrateur</p>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="#" class="nav-link active">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Tableau de bord</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Commandes</span>
+          <span class="badge" *ngIf="!isCollapsed">24</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">🛍️</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Produits</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">📂</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Catégories</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Clients</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">🏷️</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Promotions</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">⭐</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Avis clients</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">🎨</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Bannières</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">📈</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Statistiques</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-divider" *ngIf="!isCollapsed"></div>
+
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Utilisateurs</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">🔐</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Rôles & permissions</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Paramètres</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label" *ngIf="!isCollapsed">Journal d'activités</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn" (click)="logout()">
+      <span class="nav-icon">🚪</span>
+      <span class="nav-label" *ngIf="!isCollapsed">Se déconnecter</span>
+    </button>
+  </div>
+</div>
