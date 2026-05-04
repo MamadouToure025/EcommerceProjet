@@ -15,90 +15,109 @@
         </div>
       </div>
 
-      <!-- Quick Actions -->
-      <div class="quick-actions">
-        <button class="action-btn primary">
-          <span class="action-icon">➕</span>
-          <span>Nouveau produit</span>
-        </button>
-        <button class="action-btn">
-          <span class="action-icon">👤</span>
-          <span>Nouvel utilisateur</span>
-        </button>
-        <button class="action-btn">
-          <span class="action-icon">📝</span>
-          <span>Générer rapport</span>
-        </button>
-        <button class="action-btn">
-          <span class="action-icon">✉️</span>
-          <span>Envoyer newsletter</span>
-        </button>
-      </div>
-
       <!-- Stats Cards -->
       <app-kpi-cards></app-kpi-cards>
 
       <!-- Charts Section -->
       <div class="charts-section">
-        <app-sales-chart></app-sales-chart>
+        <!-- Main Line Chart -->
+        <app-sales-chart class="chart-card-wrapper"></app-sales-chart>
 
-        <div class="chart-container">
+        <!-- Donut Chart -->
+        <div class="chart-card">
           <div class="chart-header">
             <h3>Répartition des ventes</h3>
           </div>
-          <div class="chart-placeholder">
-            <div class="pie-chart">
-              <svg viewBox="0 0 200 200" class="pie-svg">
-                <circle cx="100" cy="100" r="80" fill="#3b82f6" opacity="0.8"/>
-                <circle cx="100" cy="100" r="60" fill="#ffffff"/>
-                <path d="M 100 100 L 100 40 A 60 60 0 0 1 142 142 Z" fill="#10b981"/>
-                <path d="M 100 100 L 142 142 A 60 60 0 0 1 30 130 Z" fill="#f59e0b"/>
-                <circle cx="100" cy="100" r="55" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+          <div class="donut-container">
+            <div class="donut-chart">
+              <svg viewBox="0 0 100 100" class="donut-svg">
+                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#f3f4f6" stroke-width="8"></circle>
+                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#6366f1" stroke-width="8" stroke-dasharray="130 251.2" stroke-dashoffset="0"></circle>
+                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#10b981" stroke-width="8" stroke-dasharray="70 251.2" stroke-dashoffset="-130"></circle>
+                <circle cx="50" cy="50" r="40" fill="transparent" stroke="#f59e0b" stroke-width="8" stroke-dasharray="30 251.2" stroke-dashoffset="-200"></circle>
               </svg>
-              <div class="pie-legend">
-                <span>Femme: 52% (23 514,18 €)</span>
-                <span>Homme: 28% (12 645,32 €)</span>
-                <span>Accessoires: 12% (5 423,83 €)</span>
+              <div class="donut-inner">
+                <span class="donut-value">45 231 €</span>
+                <span class="donut-label">Total</span>
+              </div>
+            </div>
+            <div class="legend-list">
+              <div class="legend-item">
+                <div class="legend-info">
+                  <div class="legend-dot" style="background-color: #6366f1;"></div>
+                  <span>Femme</span>
+                </div>
+                <div class="legend-percentage">52% (23 514 €)</div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-info">
+                  <div class="legend-dot" style="background-color: #10b981;"></div>
+                  <span>Homme</span>
+                </div>
+                <div class="legend-percentage">28% (12 645 €)</div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-info">
+                  <div class="legend-dot" style="background-color: #f59e0b;"></div>
+                  <span>Accessoires</span>
+                </div>
+                <div class="legend-percentage">12% (5 423 €)</div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-info">
+                  <div class="legend-dot" style="background-color: #94a3b8;"></div>
+                  <span>Enfant</span>
+                </div>
+                <div class="legend-percentage">8% (3 648 €)</div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="chart-container">
+        <!-- Status List -->
+        <div class="chart-card">
           <div class="chart-header">
             <h3>Statut des commandes</h3>
           </div>
-          <div class="chart-placeholder">
-            <div class="status-list">
-              <div class="status-item">
+          <div class="status-list">
+            <div class="status-item">
+              <div class="status-info">
                 <div class="status-dot" style="background-color: #10b981;"></div>
                 <span class="status-name">Livrées</span>
-                <span class="status-value">842 (68,2%)</span>
               </div>
-              <div class="status-item">
+              <div class="status-value">842 <span class="status-percentage">(68,2%)</span></div>
+            </div>
+            <div class="status-item">
+              <div class="status-info">
                 <div class="status-dot" style="background-color: #3b82f6;"></div>
                 <span class="status-name">Expédiées</span>
-                <span class="status-value">192 (15,6%)</span>
               </div>
-              <div class="status-item">
+              <div class="status-value">192 <span class="status-percentage">(15,6%)</span></div>
+            </div>
+            <div class="status-item">
+              <div class="status-info">
                 <div class="status-dot" style="background-color: #f59e0b;"></div>
                 <span class="status-name">En préparation</span>
-                <span class="status-value">98 (7,9%)</span>
               </div>
-              <div class="status-item">
+              <div class="status-value">98 <span class="status-percentage">(7,9%)</span></div>
+            </div>
+            <div class="status-item">
+              <div class="status-info">
                 <div class="status-dot" style="background-color: #ef4444;"></div>
                 <span class="status-name">Annulées</span>
-                <span class="status-value">56 (4,5%)</span>
               </div>
-              <div class="status-item">
-                <div class="status-dot" style="background-color: #6b7280;"></div>
+              <div class="status-value">56 <span class="status-percentage">(4,5%)</span></div>
+            </div>
+            <div class="status-item">
+              <div class="status-info">
+                <div class="status-dot" style="background-color: #94a3b8;"></div>
                 <span class="status-name">En attente</span>
-                <span class="status-value">46 (3,8%)</span>
               </div>
-              <div class="status-total">
-                <strong>Total</strong>
-                <strong>1 234</strong>
-              </div>
+              <div class="status-value">46 <span class="status-percentage">(3,8%)</span></div>
+            </div>
+            <div class="status-total">
+              <span>Total</span>
+              <span>1 234</span>
             </div>
           </div>
         </div>
@@ -110,91 +129,78 @@
         <app-top-products></app-top-products>
       </div>
 
-      <!-- Reviews and Activities -->
-      <div class="reviews-activities">
-        <div class="reviews-container">
-          <div class="section-header">
+      <!-- Bottom Grid (Reviews and Activities) -->
+      <div class="bottom-grid">
+        <!-- Reviews -->
+        <div class="list-card">
+          <div class="list-header">
             <h3>Avis clients récents</h3>
             <a href="#" class="view-all">Voir tous</a>
           </div>
           <div class="reviews-list">
             <div class="review-item">
-              <img src="https://via.placeholder.com/40" alt="">
-              <div class="review-content">
-                <div class="review-header">
-                  <div class="review-name">Emma D.</div>
-                  <div class="review-stars">⭐⭐⭐⭐⭐</div>
+              <img src="https://via.placeholder.com/40" class="review-avatar" alt="">
+              <div class="review-body">
+                <div class="review-top">
+                  <span class="review-author">Emma D.</span>
+                  <div class="review-stars">★★★★★</div>
                 </div>
                 <div class="review-text">Très belle qualité, la veste est parfaite !</div>
-                <div class="review-product">Veste droite boutonnée</div>
-                <div class="review-date">31/05/2024</div>
+                <div class="review-product">Veste droite boutonnée • 31/05/2024</div>
               </div>
             </div>
-
             <div class="review-item">
-              <img src="https://via.placeholder.com/40" alt="">
-              <div class="review-content">
-                <div class="review-header">
-                  <div class="review-name">Lucas M.</div>
-                  <div class="review-stars">⭐⭐⭐⭐</div>
+              <img src="https://via.placeholder.com/40" class="review-avatar" alt="">
+              <div class="review-body">
+                <div class="review-top">
+                  <span class="review-author">Lucas M.</span>
+                  <div class="review-stars">★★★★☆</div>
                 </div>
                 <div class="review-text">Produit conforme et livraison rapide.</div>
-                <div class="review-product">Sac cabas en cuir</div>
-                <div class="review-date">30/05/2024</div>
+                <div class="review-product">Sac cabas en cuir • 30/05/2024</div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="activities-container">
-          <div class="section-header">
+        <!-- Activities -->
+        <div class="list-card">
+          <div class="list-header">
             <h3>Activités récentes</h3>
             <a href="#" class="view-all">Voir tout</a>
           </div>
           <div class="activities-list">
             <div class="activity-item">
-              <div class="activity-icon" style="background-color: #d1fae5;">🛒</div>
-              <div class="activity-content">
-                <div class="activity-title">Nouvelle commande #10524</div>
-                <div class="activity-time">Il y a 5 minutes</div>
+              <div class="activity-icon-box" style="background-color: #ecfdf5; color: #10b981;">🛒</div>
+              <div class="activity-info">
+                <span class="activity-title">Nouvelle commande #10524</span>
+                <span class="activity-time">il y a 5 minutes</span>
               </div>
             </div>
-
             <div class="activity-item">
-              <div class="activity-icon" style="background-color: #dbeafe;">👤</div>
-              <div class="activity-content">
-                <div class="activity-title">Lucas Martin a créé un compte</div>
-                <div class="activity-time">Il y a 1 heure</div>
+              <div class="activity-icon-box" style="background-color: #eff6ff; color: #3b82f6;">👤</div>
+              <div class="activity-info">
+                <span class="activity-title">Lucas Martin a créé un compte</span>
+                <span class="activity-time">il y a 1 heure</span>
               </div>
             </div>
-
             <div class="activity-item">
-              <div class="activity-icon" style="background-color: #fef3c7;">📦</div>
-              <div class="activity-content">
-                <div class="activity-title">Le produit "Baskets minimalistes" a été mis à jour</div>
-                <div class="activity-time">Il y a 2 heures</div>
+              <div class="activity-icon-box" style="background-color: #fffbeb; color: #f59e0b;">📦</div>
+              <div class="activity-info">
+                <span class="activity-title">Le produit "Baskets minimalistes" a été mis à jour</span>
+                <span class="activity-time">il y a 2 heures</span>
               </div>
             </div>
-
             <div class="activity-item">
-              <div class="activity-icon" style="background-color: #fce7f3;">🏷️</div>
-              <div class="activity-content">
-                <div class="activity-title">Promotion "SUMMER20" a été créée</div>
-                <div class="activity-time">Il y a 3 heures</div>
-              </div>
-            </div>
-
-            <div class="activity-item">
-              <div class="activity-icon" style="background-color: #fee2e2;">❌</div>
-              <div class="activity-content">
-                <div class="activity-title">Commande #10521 annulée</div>
-                <div class="activity-time">Il y a 5 heures</div>
+              <div class="activity-icon-box" style="background-color: #fdf2f7; color: #db2777;">🏷️</div>
+              <div class="activity-info">
+                <span class="activity-title">Promotion "SUMMER20" a été créée</span>
+                <span class="activity-time">il y a 3 heures</span>
               </div>
             </div>
           </div>
         </div>
       </div>
     </main>
-
   </div>
 </div>
