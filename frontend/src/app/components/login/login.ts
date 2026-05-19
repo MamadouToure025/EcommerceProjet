@@ -1,13 +1,16 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+
+import { HeaderComponent } from '../layout/header/header';
+import { FooterComponent } from '../layout/footer/footer';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, RouterModule, HeaderComponent, FooterComponent],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
@@ -43,7 +46,16 @@ export class LoginComponent {
       this.authService.login(credentials).subscribe({
         next: (response) => {
           console.log('Connexion réussie ! Token reçu.');
-          this.router.navigate(['/dashboard']);
+          
+          // Décoder le token pour voir le rôle
+          const decoded = this.authService.decodeToken(response.token);
+          const role = decoded?.role || '';
+
+          if (role === 'ROLE_ADMIN' || role === 'ROLE_SUPER_ADMIN') {
+            this.router.navigate(['/dashboard']);
+          } else {
+            this.router.navigate(['/']); // Redirection vers l'accueil pour un USER
+          }
         },
         error: (err) => {
           console.error('Erreur lors de la connexion:', err);

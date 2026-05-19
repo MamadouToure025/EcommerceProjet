@@ -21,7 +21,11 @@ public class ProductService {
     }
 
     // Méthode pour créer un nouveau produit
-    public Produit createProduct(Product product){
+    public Product createProduct(Product product){
         return productRepository.save(product);
     }
-}
+
+    public Product getProductById(Long id) {
+        return productRepository.findById(id).orElse(null);
+    }
+    }

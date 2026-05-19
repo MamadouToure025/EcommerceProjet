@@ -52,6 +52,12 @@
   cursor: pointer;
 }
 
+.header-date svg {
+  width: 16px;
+  height: 16px;
+  color: #6b7280;
+}
+
 /* Charts Section */
 .charts-section {
   display: grid;
@@ -311,7 +317,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+}
+
+.activity-icon-box svg {
+  width: 18px;
+  height: 18px;
 }
 
 .activity-info {

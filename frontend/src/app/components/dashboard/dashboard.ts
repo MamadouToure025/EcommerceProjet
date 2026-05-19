@@ -1,18 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../services/auth';
 import { Sidebar } from '../layout/sidebar/sidebar';
 import { Topbar } from '../layout/topbar/topbar';
-import { KpiCards } from './kpi-cards/kpi-cards';
-import { SalesChart } from './sales-chart/sales-chart';
-import { RecentOrders } from './recent-orders/recent-orders';
-import { TopProducts } from './top-products/top-products';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, Sidebar, Topbar, KpiCards, SalesChart, RecentOrders, TopProducts],
+  imports: [CommonModule, Sidebar, Topbar, RouterOutlet],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })

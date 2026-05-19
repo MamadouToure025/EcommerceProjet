@@ -1,8 +1,7 @@
 <div class="sidebar" [class.collapsed]="isCollapsed">
   <div class="sidebar-header">
     <div class="logo">
-      <span class="logo-dot">●</span>
-      <span class="logo-text" *ngIf="!isCollapsed">miino</span>
+      <span class="logo-text" *ngIf="!isCollapsed">miino</span><span class="logo-dot">.</span>
     </div>
   </div>
 
@@ -17,57 +16,75 @@
   <nav class="sidebar-nav">
     <ul class="nav-menu">
       <li class="nav-item">
-        <a href="#" class="nav-link active">
-          <span class="nav-icon">📊</span>
+        <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Tableau de bord</span>
         </a>
       </li>
       <li class="nav-item">
         <a href="#" class="nav-link">
-          <span class="nav-icon">📦</span>
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Commandes</span>
           <span class="badge" *ngIf="!isCollapsed">24</span>
         </a>
       </li>
       <li class="nav-item">
-        <a href="#" class="nav-link">
-          <span class="nav-icon">🛍️</span>
+        <a routerLink="/dashboard/add-product" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"></path><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.27 6.96 8.73 5.04 8.73-5.04"></path><path d="M12 22.08V12"></path></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Produits</span>
         </a>
       </li>
       <li class="nav-item">
-        <a href="#" class="nav-link">
-          <span class="nav-icon">📂</span>
+        <a routerLink="/dashboard/manage-attributes" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Catégories</span>
         </a>
       </li>
       <li class="nav-item">
         <a href="#" class="nav-link">
-          <span class="nav-icon">👥</span>
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Clients</span>
         </a>
       </li>
       <li class="nav-item">
         <a href="#" class="nav-link">
-          <span class="nav-icon">🏷️</span>
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Promotions</span>
         </a>
       </li>
       <li class="nav-item">
         <a href="#" class="nav-link">
-          <span class="nav-icon">⭐</span>
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Avis clients</span>
         </a>
       </li>
       <li class="nav-item">
         <a href="#" class="nav-link">
-          <span class="nav-icon">🎨</span>
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Bannières</span>
         </a>
       </li>
       <li class="nav-item">
         <a href="#" class="nav-link">
-          <span class="nav-icon">📈</span>
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"></line><line x1="18" x2="18" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="16"></line></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Statistiques</span>
         </a>
       </li>
@@ -77,26 +94,34 @@
 
     <ul class="nav-menu">
       <li class="nav-item">
-        <a href="#" class="nav-link">
-          <span class="nav-icon">👤</span>
+        <a routerLink="/dashboard/users" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Utilisateurs</span>
         </a>
       </li>
       <li class="nav-item">
-        <a href="#" class="nav-link">
-          <span class="nav-icon">🔐</span>
+        <a routerLink="/dashboard/roles-permissions" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Rôles & permissions</span>
         </a>
       </li>
       <li class="nav-item">
-        <a href="#" class="nav-link">
-          <span class="nav-icon">⚙️</span>
+        <a routerLink="/dashboard/manage-attributes" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Paramètres</span>
         </a>
       </li>
       <li class="nav-item">
         <a href="#" class="nav-link">
-          <span class="nav-icon">📋</span>
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+          </span>
           <span class="nav-label" *ngIf="!isCollapsed">Journal d'activités</span>
         </a>
       </li>
@@ -105,7 +130,9 @@
 
   <div class="sidebar-footer">
     <button class="logout-btn" (click)="logout()">
-      <span class="nav-icon">🚪</span>
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+      </span>
       <span class="nav-label" *ngIf="!isCollapsed">Se déconnecter</span>
     </button>
   </div>

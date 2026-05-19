@@ -16,8 +16,29 @@ export class ProductService {
     return this.http.get<Product[]>(this.apiUrl);
   }
 
+  getProduct(id: number): Observable<Product> {
+    return this.http.get<Product>(`${this.apiUrl}/${id}`);
+  }
+
   // Correspond au @PostMapping de ton ProductController Java
-  createProduct(product: Product): Observable<Product> {
-    return this.http.post<Product>(this.apiUrl, product);
+  createProduct(product: Product, mainImage?: File, colorImages?: Map<string, File>): Observable<Product> {
+    const formData = new FormData();
+    
+    // On doit envoyer le produit sous forme de Blob JSON pour le @RequestPart("product")
+    formData.append('product', new Blob([JSON.stringify(product)], {
+      type: 'application/json'
+    }));
+    
+    if (mainImage) {
+      formData.append('mainImage', mainImage);
+    }
+
+    if (colorImages) {
+      colorImages.forEach((file, colorCode) => {
+        formData.append(`colorImage_${colorCode}`, file);
+      });
+    }
+    
+    return this.http.post<Product>(this.apiUrl, formData);
   }
 }

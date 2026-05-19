@@ -1,6 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { Product } from './models/product';
-import { ProductService } from './services/product';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -12,23 +10,7 @@ import { RouterOutlet } from '@angular/router';
   ],
   styleUrl: './app.css'
 })
-export class App implements OnInit {
-  products: Product[] = [];
-
-  private productService = inject(ProductService);
-
-  ngOnInit() {
-    this.productService.getProducts().subscribe({
-      next: (data: Product[]) => {
-        this.products = data;
-      },
-      error: (err: any) => {
-        console.error('Erreur de connexion avec le serveur', err);
-      }
-    });
-  }
-
-  addToCart(product: Product) {
-    alert(`Le produit "${product.name}" a été ajouté au panier !`);
-  }
+export class App {
+  // Le composant racine ne gère plus le chargement des produits.
+  // Cela est maintenant fait dans les composants de page (Home, NewArrivals, etc.)
 }
